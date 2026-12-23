@@ -1,0 +1,10 @@
+turn('Arm.L',rot(0,25,-24))
+turn('Forearm.L',rot(0,-101,-6)@rot(-36))
+turn('Hand.L',rot(-32,-12))
+turn('Fingers.L',rot(0,4))
+turn('Chest',rot(2,-6,-6))
+turn('Head',rot(-7,-3,1))
+turn('Ear.L',rot(0,-8))
+turn('Cap',rot(0,-6))
+smile.value=1
+sc.frame_set(1)

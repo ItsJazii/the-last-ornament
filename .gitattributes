@@ -1,0 +1,6 @@
+* text=auto eol=lf
+index.html text eol=crlf
+public/assets/** -text
+*.blend binary
+*.glb binary
+*.hdr binary
