@@ -90,3 +90,7 @@ The graphics check uses Windows Chrome with ANGLE D3D11 on a Tesla T4. It measur
 ## Remaining limitations
 
 Frame rates vary by scene and machine. The cat’s wrist and upper leg can look rounded and the coat changes colour where the new foreleg meets the original paw. Holly’s curls are stylized, the animation uses procedural joints and some props share finishes. Rigid scenery stays fixed. Scripted keyboard tests use a fixed clock and synthetic events. The 1080p benchmark runs separately at browser speed.
+
+## License
+
+The Last Ornament is available under the [MIT License](LICENSE). Third-party assets retain their own licenses, including the SIL Open Font License for [Cinzel](public/assets/art/display-license.txt) and [Cormorant](public/assets/art/serif-license.txt).
