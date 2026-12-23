@@ -331,7 +331,8 @@ export class Menus {
       'Ride to the tree · ' + run.sparks + '/3 sparks',
       'Climb the tree · ' + g.notes + '/8 drums',
     ][run.level] : '★ ' + run.sparks + ' ' + (run.sparks === 1 ? chapter.treasure.slice(0,-1) : chapter.treasure)
-    const heading = chapter.title + (run.expert ? ' · ' + clock(run.elapsed) : '')
+    const delivery = g.mail === 'carrying' ? ' · Letter for the station' : g.mail === 'delivered' ? ' · Letter delivered' : ''
+    const heading = chapter.title + (run.expert ? ' · ' + clock(run.elapsed) : delivery)
     if (hud.dataset.label !== heading + objective) {
       hud.dataset.label = heading + objective
       hud.innerHTML = '<small>' + heading + '</small>' + objective
@@ -350,7 +351,10 @@ export class Menus {
         '</span><span>Best ' + clock(this.campaign.records.best[i]) + '</span></div>'
     } else {
       sheet.classList.add('postcard')
-      sheet.innerHTML += illustration(i) + '<p class="ending">' + levels[i].ending +
+      const ending = run.delivered
+        ? '“Dear Holly, Pip’s letter made it! Save him a seat by the fire. Love, Mum.”'
+        : levels[i].ending
+      sheet.innerHTML += illustration(i) + '<p class="ending">' + ending +
         '</p><div class="summary">' + stars(this.campaign.records.stars[i]) + '</div>'
     }
     if (unlockedExpert) sheet.innerHTML += '<p>Expert mode unlocked</p>'

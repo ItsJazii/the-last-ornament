@@ -88,6 +88,7 @@ export const sofa = [
   pad('arm', -1.91, 0.62, 1.062, 0.63, 0.25),
 ]
 export const station = pad('station', 0, 0.14, 2.012, 0.45, 0.4)
+export const letter = { x: -1.825, y: 0.505, z: 2.47 }
 export const lever = { x: 0.094, y: 0.14, z: 1.951 }
 export const handleLength = 0.047
 const gripStance = { x: lever.x - 0.043, y: station.y, z: lever.z + 0.006 }
@@ -190,6 +191,12 @@ export class Game {
   lateral = 0
   expert = false
   story = false
+  mail: 'waiting' | 'carrying' | 'delivered' = 'waiting'
+  mailTime = 0
+  get nearLetter() {
+    return this.story && this.mode === 'sofa' && this.grounded &&
+      this.mail === 'waiting' && dist(this.position, letter) < 0.21
+  }
   lights = new Set<number>()
   coins = 0
   get roofSpeed() {
@@ -276,6 +283,7 @@ export class Game {
     this.warp(stage)
   }
   warp(stage: number) {
+    this.mail = 'waiting'
     this.intro = stage === 1 ? 1.65 : 0
     this.mode = ['sofa', 'slide', 'station', 'train', 'climb', 'summit'][stage - 1]
     this.index = stage === 6 ? climb.length - 1 : 0
@@ -338,6 +346,11 @@ export class Game {
     if (this.outside) {
       this.cross(input)
       return
+    }
+    if (input.use && this.nearLetter) {
+      this.mail = 'carrying'
+      this.mailTime = this.time
+      this.events.push('bell')
     }
     if (
       this.mode === 'station' &&
@@ -475,6 +488,11 @@ export class Game {
     })
     if (this.slide === 1) {
       this.mode = 'station'
+      if (this.mail === 'carrying') {
+        this.mail = 'delivered'
+        this.mailTime = this.time
+        this.events.push('signal')
+      }
       this.squash = 0.14
       this.position.y = station.y
       this.lateral = this.edgeTime = this.slideSpeed = 0

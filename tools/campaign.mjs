@@ -46,6 +46,7 @@ for (const difficulty of ['story', 'expert']) {
     }
     console.log(difficulty, level, run.earned, run.elapsed.toFixed(1), run.faults)
     assert.equal(run.earned, 7)
+    if (level === 0) assert.equal(run.delivered, difficulty === 'story')
     campaign.finish(run)
     run.faults = 1
     run.elapsed += 10

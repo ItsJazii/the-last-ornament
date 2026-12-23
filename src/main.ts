@@ -15,6 +15,7 @@ import { makeRoute } from './route'
 import { fir } from './tree'
 import { photographicLens } from './lens'
 import { Sound } from './audio'
+import { christmasPost } from './post'
 
 const sound = new Sound()
 let high = true
@@ -121,6 +122,7 @@ await yieldToBrowser()
 const [actor, cat] = await characters
 await yieldToBrowser()
 const route = makeRoute(scene, camera)
+const post = christmasPost(scene)
 await yieldToBrowser()
 const tree = fir(scene)
 const lightGold = mat(0xffde9d)
@@ -220,6 +222,7 @@ window.onblur = () => {
 
 function instruction() {
   if (g.intro > 0 || g.paused || g.final) return ''
+  if (g.nearLetter) return 'W A S D   ·   Move     E   ·   Take Pip’s letter'
   if (g.mode === 'signal') {
     const signal = g.signal
     if (signal.error) return 'Listen again'
@@ -286,6 +289,7 @@ function draw(delta: number, snap = false, present = true, fraction = 1) {
   if (!g.outside) {
     updateRoom(g.time, delta, g.final, g)
     route(g)
+    post(g)
     tree(g)
     cat(g, g.final)
   }
@@ -478,6 +482,7 @@ function fireside(delta: number) {
     for (const light of motes) light.visible = false
     train(quietRoom)
     route(quietRoom)
+    post(quietRoom)
     pane.emissiveIntensity = 2.1
     pane.color.set(0xffac46)
     sun.color.set(0xffcf91)

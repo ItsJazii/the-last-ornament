@@ -118,6 +118,7 @@ export class Campaign {
 }
 
 export class Attempt {
+  delivered = false
   level: number
   expert: boolean
   yard?: Yard
@@ -155,6 +156,7 @@ export class Attempt {
     switch (this.level) {
       case 0:
         this.sparks = count(game.pickups)
+        this.delivered = game.mail === 'delivered'
         this.complete = game.outside
         break
       case 1:
